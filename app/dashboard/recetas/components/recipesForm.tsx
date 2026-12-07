@@ -199,7 +199,7 @@ function handleSubmit(e: SyntheticEvent<HTMLFormElement>) {
           Guardar
         </Button>
         <Button variant="danger">
-          <Link href="/dashboard/products">
+          <Link href="/dashboard/recetas">
           Cancelar
           </Link>
         </Button>
