@@ -2,10 +2,11 @@
 
 import { recipe } from "@/app/api/recetas/data";
 import { saveRecipe } from "@/service/recipes-service";
-import {Button, FieldError, Form, Input, Label, TextField} from "@heroui/react";
+import {Button, FieldError, Form, Input, Label, ListBox, TextArea, TextField, ComboBox} from "@heroui/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type {SyntheticEvent} from "react";
+import { country } from "@/app/api/recetas/country";
 
 interface Props {
        recipes: recipe; 
@@ -56,7 +57,7 @@ function handleSubmit(e: SyntheticEvent<HTMLFormElement>) {
         name="name"
         type="text"
         validate={(value) => {
-            if (value.length < 8){
+            if (value.length < 1){
                 return "Ingresa el nombre de la receta"
             }
             return null;
@@ -68,18 +69,20 @@ function handleSubmit(e: SyntheticEvent<HTMLFormElement>) {
       </TextField>
 
       <TextField
-      isRequired
+        isRequired
         name="ingredients"
-        type="text"
         validate={(value) => {
-            if (value.length < 8){
-                return "Ingresa los ingredientes de la receta"
+            if (value.trim().length < 1) {
+                return "Ingresa los ingredientes de la receta";
             }
             return null;
-        }}
-      >
-        <Label>Ingredientes</Label>
-        <Input placeholder="Coloca un . al final de cada ingrediente" />
+         }}
+        >
+          <Label>Ingredientes</Label>
+          <TextArea
+            placeholder="Escribe un ingrediente por línea con un . al final"
+            rows={5}
+          />
         <FieldError />
       </TextField>
 
@@ -88,7 +91,7 @@ function handleSubmit(e: SyntheticEvent<HTMLFormElement>) {
         name="description"
         type="text"
         validate={(value) => {
-            if (value.length < 8){
+            if (value.length < 1){
                 return "Ingresa la descripción de la receta"
             }
             return null;
@@ -104,7 +107,7 @@ function handleSubmit(e: SyntheticEvent<HTMLFormElement>) {
         name="cover"
         type="text"
         validate={(value) => {
-            if (value.length < 8){
+            if (value.length < 1){
                 return "Ingresa la URL de la imágen de la receta"
             }
             return null;
@@ -116,36 +119,48 @@ function handleSubmit(e: SyntheticEvent<HTMLFormElement>) {
       </TextField>
 
       <TextField
-      isRequired
+        isRequired
         name="preparation"
-        type="text"
         validate={(value) => {
-            if (value.length < 8){
-                return "Ingresa la preparación de la receta"
+            if (value.trim().length < 1) {
+                return "Ingresa la preparación de la receta";
             }
             return null;
-        }}
-      >
-        <Label>Preparación</Label>
-        <Input placeholder="Ingresa la preparación de la receta" />
+         }}
+        >
+          <Label>Preparación</Label>
+          <TextArea
+            placeholder="Escribe los pasos para preparar la receta"
+            rows={5}
+          />
         <FieldError />
       </TextField>
 
-      <TextField
-      isRequired
+      <ComboBox
+        isRequired
         name="country"
-        type="text"
-        validate={(value) => {
-            if (value.length < 2){
-                return "Ingresa el país de origen de la receta"
-            }
-            return null;
-        }}
+        formValue="text"
+        validate={(value) =>
+          value.selectedKey ? null : "Selecciona el país de origen de la receta"
+        }
       >
         <Label>País</Label>
-        <Input placeholder="Ingresa el país de origen de la receta" />
+        <ComboBox.InputGroup>
+          <Input placeholder="Busca el país de origen de la receta" />
+          <ComboBox.Trigger />
+        </ComboBox.InputGroup>
+        <ComboBox.Popover>
+          <ListBox>
+            {country.map((country) => (
+              <ListBox.Item key={country} id={country} textValue={country}>
+                {country}
+                <ListBox.ItemIndicator />
+              </ListBox.Item>
+            ))}
+          </ListBox>
+        </ComboBox.Popover>
         <FieldError />
-      </TextField>
+      </ComboBox>
 
       <TextField
       isRequired
@@ -168,7 +183,7 @@ function handleSubmit(e: SyntheticEvent<HTMLFormElement>) {
         name="technique"
         type="text"
         validate={(value) => {
-            if (value.length < 3){
+            if (value.length < 1){
                 return "Ingresa la tecnica de cocina de la receta"
             }
             return null;
